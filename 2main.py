@@ -1,15 +1,13 @@
+import random
+
 def get_numbers_ticket(min_num, max_num, quantity):
     if min_num > max_num:
         return []
-    if quantity > (max_num - min_num + 1):
+    if quantity < 1 or quantity > (max_num - min_num + 1):
         return []
     if min_num < 1:
         return []
-    if max_num > 99:
-        return []
-    if min_num > max_num:
-        return []
-    if quantity < 1 or quantity > (max_num - min_num + 1):
+    if max_num > 1000:
         return []
     return sorted(random.sample(range(min_num, max_num + 1), quantity))
 
