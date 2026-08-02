@@ -1,17 +1,30 @@
 def parse_input(user_input):
-    command, *args = user_input.split()
-    command = command.lower()
+    parts = user_input.split()
+
+    if len(parts) == 0:
+        return "", []
+
+    command = parts[0].lower()
+    args = parts[1:]
+
     return command, args
 
 
 def add_contact(args, contacts):
+    if len(args) != 2:
+        return "Invalid command."
+
     name = args[0]
     phone = args[1]
+
     contacts[name] = phone
     return "Contact added."
 
 
 def change_contact(args, contacts):
+    if len(args) != 2:
+        return "Invalid command."
+
     name = args[0]
     phone = args[1]
 
@@ -23,6 +36,9 @@ def change_contact(args, contacts):
 
 
 def show_phone(args, contacts):
+    if len(args) != 1:
+        return "Invalid command."
+
     name = args[0]
 
     if name in contacts:
@@ -31,20 +47,26 @@ def show_phone(args, contacts):
     return "Contact not found."
 
 
-def show_all(contacts):
+def show_all(args, contacts):
+    if len(args) != 0:
+        return "Invalid command."
+
+    if len(contacts) == 0:
+        return "No contacts."
+
     text = ""
 
     for name in contacts:
         text += name + ": " + contacts[name] + "\n"
 
-    if text == "":
-        return "No contacts."
-
-    return text
+    return text.strip()
 
 
 def handle_command(command, args, contacts):
     if command == "hello":
+        if len(args) != 0:
+            return "Invalid command."
+
         return "How can I help you?"
 
     if command == "add":
@@ -57,7 +79,7 @@ def handle_command(command, args, contacts):
         return show_phone(args, contacts)
 
     if command == "all":
-        return show_all(contacts)
+        return show_all(args, contacts)
 
     return "Invalid command."
 
@@ -69,12 +91,15 @@ def main():
 
     while True:
         user_input = input("Enter a command: ")
-
         command, args = parse_input(user_input)
 
         if command == "close" or command == "exit":
-            print("Good bye!")
-            break
+            if len(args) == 0:
+                print("Good bye!")
+                break
+
+            print("Invalid command.")
+            continue
 
         print(handle_command(command, args, contacts))
 
